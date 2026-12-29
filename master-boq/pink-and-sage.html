@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master BOQ – Pink &amp; Sage</title>
+<meta name="claude:search" content="Master BOQ generator for the Pink and Sage hotel design theme. Enter the project name, number of keys, floors and areas such as reception, lounge, dine area, lift lobby, corridor and game zone, review the item list with images, and download the bill of quantities as an Excel workbook or PDF.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/boq.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">›</span>
+      <a href="../index.html">Design team</a><span class="sep">›</span>
+      <a href="../index.html">Design &amp; construction docs</a><span class="sep">›</span>
+      <a href="index.html">Master BOQ</a><span class="sep">›</span>
+      <span>Pink &amp; Sage</span>
+    </nav>
+    <span class="theme-chip"><i class="swatch" style="background:#e8b4b8"></i><i class="swatch" style="background:#8faa8a"></i>Pink &amp; Sage</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Master BOQ generator — Pink &amp; Sage</h1>
+    <p>Enter the project details, number of keys and the areas in the property. The BOQ is built from the Pink &amp; Sage item library (taken from the Bellandur 2, Hosa Road and Banashankari BOQs) in the same sheet format, with images. Review and adjust quantities, then download Excel or PDF. Prices are not included.</p>
+  </section>
+
+  <div class="layout">
+    <div>
+      <section class="card" aria-labelledby="h-proj">
+        <h2 id="h-proj"><span class="num">1</span>Project details</h2>
+        <p class="hint">These fill the SUMMARY sheet and every sheet title.</p>
+        <div class="grid">
+          <label class="f">Project / property name<input data-proj="name" placeholder="OLIVE BELLANDUR 2"></label>
+          <label class="f">Property landlord<input data-proj="landlord"></label>
+          <label class="f">Location<input data-proj="location" placeholder="BELLANDUR, BANGALORE"></label>
+          <label class="f">Building type<input data-proj="building" placeholder="G + 1 + 2 + 3 + 4 + Terrace"></label>
+          <label class="f">Type<select data-proj="type"><option>BTS</option><option>LEASED</option><option>MANAGED</option><option>FRANCHISE</option></select></label>
+          <label class="f">Existing furniture<select data-proj="existing"><option>NO</option><option>YES</option></select></label>
+          <label class="f">Olive type<select data-proj="oliveType"><option>OLIVE HOTEL</option><option>OLIVE SERVICED APARTMENTS</option><option>OLIVE RESIDENCES</option></select></label>
+          <label class="f">Operational before<select data-proj="operational"><option>NO</option><option>YES</option></select></label>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-keys">
+        <h2 id="h-keys"><span class="num">2</span>Keys &amp; floors</h2>
+        <p class="hint">Room furniture, accessories, TVs, kettles, artwork and room door signage follow the number of keys.</p>
+        <div class="grid">
+          <label class="f">Standard rooms<input type="number" min="0" data-p="std"></label>
+          <label class="f">Suite rooms<input type="number" min="0" data-p="ste"></label>
+          <label class="f">Typical guest floors<input type="number" min="0" data-p="floors"></label>
+        </div>
+        <p class="keys-out">Number of keys: <b id="keysOut">0</b></p>
+      </section>
+
+      <section class="card" aria-labelledby="h-areas">
+        <h2 id="h-areas"><span class="num">3</span>Areas in this property</h2>
+        <p class="hint">Turn off any area the property doesn’t have. The numbers under each area set the quantities.</p>
+        <div class="areas" id="areas"></div>
+      </section>
+
+    </div>
+
+    <aside class="side" aria-label="Summary and downloads">
+      <div class="card">
+        <h3>This BOQ</h3>
+        <div id="stats"></div>
+        <div class="stack" style="margin-top:14px">
+          <button class="btn primary" id="dlXlsx" type="button">Download Excel (.xlsx)</button>
+          <button class="btn pink" id="dlPdf" type="button">Download PDF</button>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <p class="note">The Excel file keeps the sample format: SUMMARY plus 9 BOQ sheets with item images. Prices are not included.</p>
+      </div>
+      <div class="card">
+        <h3>Project file</h3>
+        <div class="stack">
+          <button class="btn ghost" id="saveJson" type="button">Save project (.json)</button>
+          <label class="btn ghost" for="loadJson" style="margin:0">Open saved project</label>
+          <input type="file" id="loadJson" accept=".json,application/json" class="sr">
+          <button class="btn ghost" id="resetAll" type="button">Start a new project</button>
+        </div>
+        <p class="note">Your inputs are also kept in this browser, so the page reopens where you left off.</p>
+      </div>
+    </aside>
+  </div>
+  <section class="card" id="review-card" aria-labelledby="h-review">
+        <h2 id="h-review"><span class="num">4</span>Review the BOQ</h2>
+        <p class="hint">Untick an item to leave it out. Change a quantity, location or description here and it goes into the download. Grey numbers under the quantity show the automatic value.</p>
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <div class="tabs" role="tablist" id="tabs"></div>
+        </div>
+        <div class="tbl-wrap"><table class="rv" id="rv"></table></div>
+        <div class="row" style="margin-top:12px;justify-content:space-between">
+          <div class="row"><button class="btn ghost sm" id="addBtn" type="button">+ Add an item to this sheet</button>
+          <button class="btn ghost sm" id="resetSheet" type="button">Reset this sheet’s edits</button></div>
+          <div class="row"><button class="btn primary sm" id="dlXlsx2" type="button">Download Excel</button><button class="btn pink sm" id="dlPdf2" type="button">Download PDF</button></div>
+        </div>
+        <form class="addform" id="addForm">
+          <div class="grid">
+            <label class="f">Area<select name="area" id="addArea"></select></label>
+            <label class="f">Tag<input name="tag"></label>
+            <label class="f">Item name<input name="name" required></label>
+            <label class="f">Location<input name="loc"></label>
+            <label class="f">Quantity (number or “site”)<input name="qty" value="1"></label>
+            <label class="f">Unit<input name="unit" placeholder="Nos / SQFT / RMT"></label>
+            <label class="f">Link<input name="link" placeholder="https://"></label>
+          </div>
+          <label class="f" style="margin-top:10px">Description<textarea name="desc"></textarea></label>
+          <div class="row" style="margin-top:10px"><button class="btn primary sm" type="submit">Add item</button><button class="btn ghost sm" type="button" id="addCancel">Cancel</button></div>
+        </form>
+      </section>
+</main>
+<footer><div class="wrap">Master BOQ · Pink &amp; Sage item library built from OLIVE BELLANDUR 2, OLIVE HOSA ROAD and OLIVE BANASHANKARI BOQs. Quantities are a starting point; verify at site.</div></footer>
+
+<script src="assets/vendor/exceljs.min.js"></script>
+<script src="assets/vendor/jspdf.umd.min.js"></script>
+<script src="assets/vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="assets/pink-sage-library.js"></script>
+<script src="assets/boq-engine.js"></script>
+<script src="assets/boq-app.js"></script>
+</body>
+</html>
